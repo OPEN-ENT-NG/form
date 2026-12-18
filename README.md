@@ -26,7 +26,13 @@ export TIPTAP_PRO_TOKEN=TOKEN
     "notify-cron": "${notifyCron}",
     "days-before-notif-closing": "${daysBeforeNotifClosing}",
     "max-responses-export-PDF": ${maxResponsesExportPDF},
-    "max-users-sharing": ${maxUsersSharing}
+    "max-users-sharing": ${maxUsersSharing},
+    "theme-platform": "${themePlatform}",
+    "node-pdf-generator" : {
+        "pdf-connector-id": "exportpdf",
+        "auth": "${nodePdfToken}",
+        "url" : "${nodePdfUri}"
+    }
   }
 }
 </pre>
@@ -40,24 +46,14 @@ notifyCron = String (exemple: 0 0 0 */1 * ? *)
 daysBeforeNotifClosing = Integer
 maxResponsesExportPDF = Integer
 maxUsersSharing = Integer
+themePlatform = String (thème de la plateforme, "default" si absent)
+nodePdfToken = String (jeton d'authentification du générateur PDF)
+nodePdfUri = String (URL du générateur PDF)
 </pre>
 
 Dans ce meme fichier inclure "formulaire" dans la liste "ressourcesApplications"
 
-Il y aura aussi à ajouter des variables d'environnement dans votre ent-core.json afin d'utiliser l'export pdf :
-
-<pre>
-{
-  "config": {
-     ...
-     "node-pdf-generator" : {
-        "pdf-connector-id": "exportpdf",
-        "auth": String,
-        "url" : String
-     }
-  }
-}
-</pre>
+La configuration de l'export PDF (`node-pdf-generator`) est incluse dans le template `formulaire/backend/deployment/formulaire/conf.json.template` : il suffit de renseigner `nodePdfToken` et `nodePdfUri` dans le springboard.
 
 
 ## Entcore - archive APi import/export
@@ -84,4 +80,4 @@ Dans le module entcore-archive :
 
 Le "db-schema" doit être identique à celui du sous-module Formulaire (utilisation de la même base de donnée).
 
-Aucune autre configuration particulière.
+Il utilise aussi `theme-platform` (`${themePlatform}`), comme Formulaire. Aucune autre configuration particulière.
