@@ -42,7 +42,7 @@
   </modules>
   <properties>
     <revision>3.1-develop-orga-SNAPSHOT</revision>
-    <entCoreVersion>7.0-SNAPSHOT</entCoreVersion>
+    <entCoreVersion>7.0-develop-orga-SNAPSHOT</entCoreVersion>
     <toolsVersion>2.0.0-final</toolsVersion>
     <junitVersion>5.1.0</junitVersion>
     <vertxCronTimerVersion>3.0-SNAPSHOT</vertxCronTimerVersion>
