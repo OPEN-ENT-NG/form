@@ -1,6 +1,6 @@
 {
   "name": "Formulaire-public",
-  "version": "3.1.16-dev.0",
+  "version": "3.1.17",
   "description": "Formulaire-public",
   "main": "gulpfile.js",
   "scripts": {
@@ -26,8 +26,8 @@
   "dependencies": {
     "awesome-typescript-loader": "3.2.1",
     "core-js": "2.4.1",
-    "entcore": "npm:@edifice.io/infra-front@dev",
-    "entcore-toolkit": "npm:@edifice.io/toolkit@dev",
+    "entcore": "npm:@edifice.io/infra-front@4.8.23",
+    "entcore-toolkit": "npm:@edifice.io/toolkit@2.0.0",
     "gulp": "3.9.1",
     "gulp-clean": "^0.3.2",
     "gulp-sourcemaps": "^2.6.0",
